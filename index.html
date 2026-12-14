@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/orbit.svg">
 <link rel="preload" href="assets/pen.woff2" as="font" crossorigin>
 <link rel="preload" href="assets/serif.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./style.css?v=e75a1cb0fbfb">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
@@ -32,6 +32,10 @@
 <header>
  <div class="brand"><img src="assets/orbit.svg" alt=""><span>拾光</span><i>Our Memories</i></div>
  <nav aria-label="相册工具">
+  <aside id="camera" hidden>
+   <div class="preview"><video playsinline muted autoplay></video><canvas width="320" height="240"></canvas></div>
+   <span id="cameraStatus" role="status"></span><button id="stopCamera" aria-label="关闭摄像头"><svg><use href="#close"/></svg></button>
+  </aside>
   <button class="pill" id="handBtn" hidden aria-haspopup="dialog"><svg><use href="#hand"/></svg>隔空手势</button>
   <button id="soundBtn" class="circle" title="播放音乐" aria-label="播放音乐" aria-pressed="false"><svg><use href="#music"/></svg><span class="bars"><i></i><i></i><i></i><i></i></span></button>
   <button id="fullBtn" class="circle" aria-label="全屏" title="全屏"><svg><use href="#screen"/></svg></button>
@@ -58,7 +62,7 @@
   <div id="stage" tabindex="0" aria-label="左右滑动翻页，上下滑动缩放，双击查看大图"></div>
   <div id="counter"><span id="current">01</span><i></i><span id="total"></span></div>
   <div class="controls">
-   <button id="gridBtn" class="pill" aria-haspopup="dialog"><svg><use href="#grid"/></svg><span>全部照片</span></button>
+   <button id="gridBtn" class="pill" aria-label="全部照片" aria-haspopup="dialog"><svg><use href="#grid"/></svg><span>全部照片</span></button>
    <button id="zoomReset" class="pill" hidden><svg><use href="#close"/></svg>还原</button>
    <div class="reel">
     <button id="prevBtn" class="circle" aria-label="上一张"><svg><use href="#prev"/></svg></button>
@@ -67,7 +71,7 @@
    </div>
    <div id="zoomPanel" class="pill">
     <button id="minusBtn" aria-label="缩小"><svg><use href="#minus"/></svg></button>
-    <button id="zoomValue" aria-label="还原大小" title="还原大小">1×</button>
+    <span id="zoomValue" aria-label="当前倍率">1×</span>
     <button id="plusBtn" aria-label="放大"><svg><use href="#plus"/></svg></button>
    </div>
   </div>
@@ -75,10 +79,6 @@
   <div id="captionLive" class="sr" aria-live="polite"></div>
  </section>
 </main>
-<aside id="camera" hidden>
- <div class="preview"><video playsinline muted autoplay></video><canvas width="320" height="240"></canvas></div>
- <span id="cameraStatus" role="status"></span><button id="stopCamera" aria-label="关闭摄像头"><svg><use href="#close"/></svg></button>
-</aside>
 <dialog id="gridDialog" aria-labelledby="gridTitle">
  <div class="heading"><h2 id="gridTitle">全部照片</h2><span id="gridCount"></span><button class="circle dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
  <div id="allPhotos"></div>
@@ -87,15 +87,15 @@
  <div class="heading"><h2 id="handTitle">隔空手势</h2><button class="circle dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
  <div class="instruction">
   <div class="demo wave"><svg><use href="#hand"/></svg></div>
-  <div><strong>左右挥动</strong><p>张开手掌，左挥看下一张，右挥回上一张。</p></div>
+  <div><strong>左右挥动</strong><p>张开手掌，左挥看下一张，右挥看上一张。</p></div>
  </div>
  <div class="instruction">
   <div class="demo pinch"><svg viewBox="0 0 32 32"><path d="M25 29c3-4 3-7 2-12l-1-5c-.4-2.7-4-2.7-4 0v3-5a2 2 0 0 0-4 0v3-8a2 2 0 0 0-4 0v12l-4-4c-2.4-2.5-5.2.3-3.5 2.6L12 23l4 6"/><path d="M4 9V4h5m-5 0 6 6"/></svg></div>
-  <div><strong>张合两指</strong><p>手掌停稳，拇指和食指分开放大，捏合缩小。</p></div>
+  <div><strong>张合两指</strong><p>稳住手掌，拇指和食指分开放大，捏合缩小。</p></div>
  </div>
  <p class="privacy">让整个手掌进入镜头。画面只在本机识别，不会上传。首次开启需下载约 18 MB。</p>
  <button id="startCamera" class="primary">开启摄像头</button>
 </dialog>
 <div id="toast" role="status" hidden></div>
-<script type="module" src="app.js"></script>
+<script type="module" src="./app.js?v=c96298f5b6ba"></script>
 </body></html>
