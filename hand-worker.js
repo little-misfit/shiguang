@@ -1,0 +1,1 @@
+import("./hand-logic.mjs").then(({createLandmarker:s})=>s()).then(s=>{self.onmessage=({data:{frame:e,time:t}})=>{try{const l=s.detectForVideo(e,t);self.postMessage(l.landmarks[0]||[])}catch{self.postMessage(null)}finally{e.close()}},self.postMessage("ready")}).catch(()=>self.postMessage(null));
